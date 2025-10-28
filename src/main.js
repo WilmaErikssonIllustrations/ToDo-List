@@ -33,8 +33,20 @@ function newElement() {
     span.addEventListener("click", remove);
     function remove() {
         li.style.display = "none";
-    }
 
-    
+        const undoBtn = document.createElement("BUTTON");
+        const app= document.getElementById("app");
+        app.appendChild(undoBtn);
+        undoBtn.className = "undoBtn";
+
+        undoBtn.addEventListener("click", undo);
+        function undo() {
+            li.style.display = "flex";
+            undoBtn.style.display = "none";
+
+        }
+    }    
 }
+
+
 

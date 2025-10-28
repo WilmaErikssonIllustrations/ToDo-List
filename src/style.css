@@ -111,6 +111,27 @@ li {
   color: white;
 }
 
+.undoBtn{
+  background-color: var(--color-teritiary);
+  border: none;
+  color: var(--color-background);
+  cursor: pointer;
+  border-radius: 4px;   
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  left: 423px;
+  margin-bottom: 20px;
+  width: 2rem;
+  height: 2rem;
+
+}
+
+.undoBtn::before{
+  content: "↺";
+}
+
 
 
 
