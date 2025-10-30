@@ -22,6 +22,17 @@ const title = document.createElement("h1");
 title.innerHTML = "Today's Todos";
 myHeader.appendChild(title);
 
+//form
+const myInput = document.createElement("input");
+myHeader.appendChild(myInput);
+myInput.className = "myInput";
+myInput.placeholder = "my new thing to do...";
+
+const addBtn = document.createElement("button");
+addBtn.className = "addBtn";
+addBtn.innerHTML = "Add"
+myHeader.appendChild(addBtn);
+
 //main
 const main = document.createElement("main");
 app.appendChild(main);
@@ -36,7 +47,7 @@ main.appendChild(buttonDiv);
 buttonDiv.appendChild(resetBtn);
 buttonDiv.className = "buttonsContainer ";
 resetBtn.className = "resetBtn";
-resetBtn.innerHTML = "clear";
+resetBtn.innerHTML = "Clear";
 
 //array
 const taskOne = new Task("Koda mer", false, false);
@@ -45,9 +56,21 @@ const taskTwo = new Task("Stressa inte", false, false);
 const todos = [taskOne, taskTwo];
 
 //functions
+
 function repeat() {
 
     ol.innerHTML = "";
+
+    addBtn.onclick = newElement;
+    function newElement() {
+        const inputValue = myInput.value;
+        console.log(inputValue);
+        const newTask = new Task(inputValue, false, false);
+        todos.push(newTask);
+        console.log(todos);
+        myInput.value = "";
+        repeat();
+    }
 
     todos.forEach((task) => {
 
