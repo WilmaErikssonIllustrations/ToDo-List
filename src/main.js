@@ -1,14 +1,15 @@
 import "./style.css";
 
-class Task{
+class Task {
     text;
     done;
-    
-    constructor(text, done){
-    this.text = text;
-    this.done = done;
-    }
+    closed;
 
+    constructor(text, done, closed) {
+        this.text = text;
+        this.done = done;
+        this.closed = closed;
+    }
 }
 
 //header
@@ -28,34 +29,83 @@ app.appendChild(main);
 const ol = document.createElement("ol");
 main.appendChild(ol);
 
+//resetbutton in main
+const resetBtn = document.createElement("button");
+const buttonDiv = document.createElement("div");
+main.appendChild(buttonDiv);
+buttonDiv.appendChild(resetBtn);
+buttonDiv.className = "buttonsContainer ";
+resetBtn.className = "resetBtn";
+resetBtn.innerHTML = "clear";
+
 //array
-const taskOne = new Task("Koda mer", false);
-const taskTwo = new Task("Stressa inte", false);
+const taskOne = new Task("Koda mer", false, false);
+const taskTwo = new Task("Stressa inte", false, false);
 
 const todos = [taskOne, taskTwo];
 
-todos.forEach((task) => {
-  console.log(task);
+//functions
+function repeat() {
 
-  const li = document.createElement("li")
-  ol.appendChild(li);
-  li.className = "task";
+    ol.innerHTML = "";
 
-  const text = document.createElement("p");
-  const done = document.createElement("input");
+    todos.forEach((task) => {
+
+        const li = document.createElement("li")
+        ol.appendChild(li);
+        li.className = "task";
+
+        const text = document.createElement("p");
+        const done = document.createElement("input");
+        const closed = document.createElement("button");
+
+        text.innerHTML = task.text;
+        done.type = "checkbox";
+        done.checked = task.done;
+        closed.type = "button";
+        closed.className = "btn-close";
+
+        li.appendChild(done);
+        li.appendChild(text);
+        li.appendChild(closed);
+
+        resetBtn.addEventListener("click", reset);
+        function reset() {
+            todos.splice(0);
+            repeat();
+        }
+
+        done.addEventListener("click", check);
+        function check() {
+            if (done.checked) {
+                task.done = true;
+                console.log(task);
+            } else {
+                task.done = false;
+                console.log(task);
+            }
+        }
+
+        closed.addEventListener("click", remove);
+        function remove() {
+            const i = todos.indexOf(task);
+            console.log(i);
+            todos.splice(i, 1);
+
+            task.closed = true;
+            console.log(task);
+
+            repeat();
+        }
 
 
-  text.innerHTML = task.text;
-  done.type = "checkbox";
-  done.checked = task.done;
+    });
 
-  li.appendChild(done);
-  li.appendChild(text);
-  
-  done.addEventListener("click", remove);
-  function remove() {
-    li.style.display = "none";
+}
 
-  }
+let string = JSON.stringify(todos);
+localStorage.setItem("todos", string);
 
-});
+repeat();
+
+
