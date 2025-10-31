@@ -32,11 +32,11 @@ main.appendChild(ol);
 //resetbutton in main
 const resetBtn = document.createElement("button");
 const buttonDiv = document.createElement("div");
-main.appendChild(buttonDiv);
+app.appendChild(buttonDiv);
 buttonDiv.appendChild(resetBtn);
 buttonDiv.className = "buttonsContainer ";
 resetBtn.className = "resetBtn";
-resetBtn.innerHTML = "Clear";
+resetBtn.innerHTML = "Clear List";
 
 //array
 const taskOne = new Task("Koda mer", false, false);
@@ -117,6 +117,9 @@ function repeat() {
 
 let string = JSON.stringify(todos);
 localStorage.setItem("todos", string);
+
+const todosFromLs = localStorage.getItem("todos");
+const todosObj = JSON.parse(todosFromLs);
 
 repeat();
 

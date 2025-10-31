@@ -13,8 +13,6 @@ header {
   text-align: center;
 }
 
-
-
 main {
   color: var(--color-teritiary);
   padding: 1rem;
@@ -22,6 +20,14 @@ main {
   background-color: var(--color-background);
   border: 2px solid var(--color-primary);
   border-radius: 8px;
+}
+
+li {
+  margin: 2rem;
+}
+
+p {
+  margin: 0;
 }
 
 li {
@@ -36,6 +42,12 @@ li {
 }
 
 .buttonsContainer {
+  color: var(--color-teritiary);
+  padding: 1rem;
+  margin: 2rem 1rem;
+  background-color: var(--color-background);
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
   display: flex;
   justify-content: center;
 }
@@ -49,8 +61,6 @@ li {
   cursor: pointer;
   border-radius: 4px;
   height: 2.5rem;
-  display: flex;
-
 }
 
 .addBtn {
@@ -74,4 +84,9 @@ li {
 
 .myInput:focus {
   outline: none;
+}
+
+input[type=checkbox] {
+  accent-color: green;
+  width: 20px;
 }
