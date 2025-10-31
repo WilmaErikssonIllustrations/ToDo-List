@@ -1,16 +1,5 @@
 import "./style.css";
-
-class Task {
-    text;
-    done;
-    closed;
-
-    constructor(text, done, closed) {
-        this.text = text;
-        this.done = done;
-        this.closed = closed;
-    }
-}
+import { Task } from "./models/Task";
 
 //header
 const myHeader = document.createElement("header");
